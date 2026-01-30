@@ -11,13 +11,7 @@ class PDFProcessor:
             chunk_overlap=chunk_overlap
         )
 
-    def load_pdf_from_bytes(
-        self,
-        pdf_bytes: BytesIO,
-        filename: str,
-        title: str,
-        technologies: str
-    ) -> List[Document]:
+    def load_pdf_from_bytes(self, pdf_bytes: BytesIO, filename: str, title: str, domain: str, technologies: str) -> List[Document]:
         reader = PdfReader(pdf_bytes)
         documents = []
 
@@ -32,6 +26,7 @@ class PDFProcessor:
                     "source": filename,
                     "page": i + 1,
                     "title": title,
+                    "domain": domain,
                     "technologies": technologies
                 }
             )
@@ -42,17 +37,6 @@ class PDFProcessor:
     def chunk_documents(self, documents: List[Document]) -> List[Document]:
         return self.text_splitter.split_documents(documents)
 
-    def process_pdf_bytes(
-        self,
-        filename: str,
-        title: str,
-        technologies: str,
-        pdf_bytes: BytesIO
-    ) -> List[Document]:
-        documents = self.load_pdf_from_bytes(
-            pdf_bytes=pdf_bytes,
-            filename=filename,
-            title=title,
-            technologies=technologies
-        )
+    def process_pdf_bytes(self, filename: str, title: str, domain: str, technologies: str, pdf_bytes: BytesIO) -> List[Document]:
+        documents = self.load_pdf_from_bytes(pdf_bytes=pdf_bytes, filename=filename, title=title, domain=domain, technologies=technologies)
         return self.chunk_documents(documents)
